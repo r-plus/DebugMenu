@@ -7,17 +7,17 @@ public protocol DebugItem {
 
 public enum DebugItemAction {
     case didSelect(
-        operation: (_ controller: UIViewController) async -> DebugMenuResult
+        operation: @MainActor (_ controller: UIViewController) async -> DebugMenuResult
     )
-    case execute(_ operation: () async -> DebugMenuResult)
+    case execute(_ operation: @MainActor () async -> DebugMenuResult)
     case toggle(
         current: () -> Bool,
-        operation: (_ isOn: Bool) async -> DebugMenuResult
+        operation: @MainActor (_ isOn: Bool) async -> DebugMenuResult
     )
     case slider(
         current: () -> Double,
         valueLabelText: (Double) -> String,
         range: ClosedRange<Double>,
-        operation: (_ value: Double) async -> DebugMenuResult
+        operation: @MainActor (_ value: Double) async -> DebugMenuResult
     )
 }
